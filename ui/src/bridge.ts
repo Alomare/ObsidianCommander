@@ -49,6 +49,10 @@ function onMessage(e: MessageEvent) {
     patch.inObsidian = true;
     if (d.theme === "dark" || d.theme === "light") patch.theme = d.theme;
     if (typeof d.bar_tools === "boolean") patch.barTools = d.bar_tools;
+    // Obsidian's UI scale and text size, so the frame grows with the app around it.
+    const root = document.documentElement.style;
+    if (typeof d.scale === "number" && d.scale >= 0.5 && d.scale <= 3) root.setProperty("--scale", String(d.scale));
+    if (typeof d.text === "number" && d.text >= 0.5 && d.text <= 2) root.setProperty("--text", String(d.text));
     const lang = str(d.lang, 16);
     if (lang) patch.lang = lang;
     if (d.names && typeof d.names === "object" && !Array.isArray(d.names)) {

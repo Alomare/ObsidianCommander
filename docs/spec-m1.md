@@ -198,7 +198,7 @@ Messages with `window.postMessage`. The interface only acts on messages from the
 
 | Message | Fields |
 |---|---|
-| `obsidian:hello` | `theme` (`dark` or `light`), `lang`, `names` (game text keys to words in the game language: `region_bugs_01` ... `region_illuminates_hq`, `region_superearth_01`, `city_*`; may be empty), `playing` (the war id Obsidian has selected, or null), `game_running`, `bar_tools` (true: Obsidian draws Import and New War in its own bar, so the war list hides its own) |
+| `obsidian:hello` | `theme` (`dark` or `light`), `scale` and `text` (Obsidian's UI scale and text size as factors, 1 = 100 %; the frame sizes its root font and type scale by them; packages before 0.8.4 ignore them), `lang`, `names` (game text keys to words in the game language: `region_bugs_01` ... `region_illuminates_hq`, `region_superearth_01`, `city_*`; may be empty), `playing` (the war id Obsidian has selected, or null), `game_running`, `bar_tools` (true: Obsidian draws Import and New War in its own bar, so the war list hides its own) |
 | `obsidian:state` | `playing`, `game_running` (sent when they change) |
 | `obsidian:home` | | (no fields) shows the war list |
 | `obsidian:create` | | (no fields) opens Create War |

@@ -21,9 +21,11 @@
   --space1: #070a12; --space2: #020306;
   --map-tx: #e9edf3; --map-mu: rgba(220, 228, 240, 0.62);
   /* The Obsidian type scale (app/src/styles.css), so text in the frame matches the app around it. */
-  --fs-xs: 0.72rem; --fs-sm: 0.8rem; --fs-md: 0.86rem; --fs-base: 0.95rem; --fs-lg: 1.05rem; --fs-xl: 1.3rem;
+  /* Obsidian's UI scale and text size, from the hello (`--scale`, `--text`); 1 outside Obsidian. */
+  --scale: 1; --text: 1;
+  --fs-xs: calc(0.72rem * var(--text)); --fs-sm: calc(0.8rem * var(--text)); --fs-md: calc(0.86rem * var(--text)); --fs-base: calc(0.95rem * var(--text)); --fs-lg: calc(1.05rem * var(--text)); --fs-xl: calc(1.3rem * var(--text));
   color-scheme: dark;
-  font-size: 17.6px;
+  font-size: calc(17.6px * var(--scale));
 }
 :root[data-theme="light"] {
   --bg1: #e6e7e9; --bg2: #c9cbce;
