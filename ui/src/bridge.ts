@@ -36,6 +36,17 @@ function set(patch: Partial<HostState>) {
   subs.forEach((f) => f());
 }
 
+/** Nothing to show: the page is hidden, or Obsidian has another tab open (`active: false`). Polls wait
+    and animations stop (`data-active` in styles.css). */
+export const paused = () => document.hidden || document.documentElement.dataset.active === "off";
+
+/** Obsidian's Animations setting (`motion`) and whether its WARS tab shows (`active`), in any message. */
+function hostView(d: Record<string, unknown>) {
+  const root = document.documentElement.dataset;
+  if (d.motion === "on" || d.motion === "off") root.motion = d.motion;
+  if (typeof d.active === "boolean") root.active = d.active ? "on" : "off";
+}
+
 const str = (v: unknown, max = 200): string | null => (typeof v === "string" && v.length <= max ? v : null);
 
 function onMessage(e: MessageEvent) {
@@ -45,6 +56,7 @@ function onMessage(e: MessageEvent) {
   const patch: Partial<HostState> = {};
   if ("playing" in d) patch.playing = d.playing === null ? null : str(d.playing, 64);
   if (typeof d.game_running === "boolean") patch.gameRunning = d.game_running;
+  hostView(d);
   if (d.type === "obsidian:hello") {
     patch.inObsidian = true;
     if (d.theme === "dark" || d.theme === "light") patch.theme = d.theme;

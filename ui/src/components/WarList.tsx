@@ -1,4 +1,5 @@
 // The wars on this server: open one, select one for Obsidian's Play button, create or import.
+import { paused } from "../bridge";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { api } from "../api";
 import { importWarText } from "../App";
@@ -22,6 +23,7 @@ export function WarList({ readOnly, onOpen, onCreate }: { readOnly: boolean; onO
     let alive = true;
     let timer = 0;
     const load = async () => {
+      if (paused()) { timer = window.setTimeout(load, 1000); return; }
       try {
         const i = await api.info();
         if (alive) { setInfo(i); setError(false); }

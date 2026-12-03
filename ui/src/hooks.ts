@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { paused } from "./bridge";
 import { api } from "./api";
 import type { FeedEntry, Snapshot, War } from "./types";
 
@@ -54,7 +55,7 @@ export function useWarData(id: string) {
     let alive = true;
     let timer = 0;
     const run = async () => {
-      if (!document.hidden) {
+      if (!paused()) {
         await Promise.all([loadWar(), loadFeed()]);
         if (Date.now() - lastHistory.current > HISTORY_MS) await loadHistory();
       }
@@ -79,7 +80,7 @@ export function useWarData(id: string) {
 export function useNow(ms = 1000): number {
   const [n, setN] = useState(Date.now());
   useEffect(() => {
-    const i = setInterval(() => setN(Date.now()), ms);
+    const i = setInterval(() => { if (!paused()) setN(Date.now()); }, ms);
     return () => clearInterval(i);
   }, [ms]);
   return n;
