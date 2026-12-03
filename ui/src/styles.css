@@ -351,7 +351,7 @@ input[type="range"]:disabled::-webkit-slider-runnable-track { background: linear
 
 /* ---------- War view ---------- */
 .war-loading { display: flex; align-items: center; gap: 1rem; }
-.war-view { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.war-view { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); container: warview / inline-size; }
 .war-bar { container: bar / inline-size; display: flex; align-items: center; gap: 0.9rem; min-height: 3.6rem; padding: 0.5rem 0.9rem; background: var(--bar); border-bottom: 1px solid var(--ln); }
 .war-title { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 0.25rem; }
 .war-title h1 { font-size: 1.15rem; font-weight: 660; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -401,8 +401,11 @@ input[type="range"]:disabled::-webkit-slider-runnable-track { background: linear
   .btn.share-btn { width: 2.4rem; padding: 0; }
   .btn.share-btn span { display: none; }
 }
+.btn.speed-menu { display: none; height: 2.4rem; min-width: 3.4rem; padding: 0 0.6rem; font-family: "Saira Variable", sans-serif; font-variant-numeric: tabular-nums; }
+.menu .menu-pad { display: inline-block; width: 1rem; }
 @container bar (max-width: 54rem) {
-  .seg.speed button:nth-child(1), .seg.speed button:nth-child(5) { display: none; }
+  .seg.speed { display: none; }
+  .btn.speed-menu { display: inline-flex; }
   .btn.play.big { min-width: 7rem; }
 }
 
@@ -528,6 +531,14 @@ input[type="range"]:disabled::-webkit-slider-runnable-track { background: linear
 .map-legend { flex-direction: column; flex-wrap: nowrap; gap: 0.35rem; pointer-events: none; }
 .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
 .legend i { width: 0.7rem; height: 0.7rem; display: inline-block; }
+/* A small map: an empty events box and the legend would only cover it; events that are on stay, narrower. */
+@container stage (max-width: 30rem) {
+  .events-overlay.empty { display: none; }
+  .status-col { width: 12rem; }
+}
+@container stage (max-height: 15rem) {
+  .map-legend { display: none; }
+}
 .lg.liberated { background: rgba(196, 202, 212, 0.55); box-shadow: inset 0 0 0 1px rgba(226, 231, 238, 0.9); }
 .lg.front { background: rgb(255, 214, 10); box-shadow: inset 0 0 0 1px rgb(255, 240, 150); }
 .lg.enemy { background: linear-gradient(90deg, rgba(230, 130, 80, 0.4) 33%, rgba(70, 180, 160, 0.4) 33% 66%, rgba(40, 140, 170, 0.4) 66%); }
@@ -564,6 +575,12 @@ input[type="range"]:disabled::-webkit-slider-runnable-track { background: linear
 @container fc (max-width: 15rem) {
   .fc-icon { display: none; }
   .fc-top b { letter-spacing: 0.06em; }
+}
+/* Narrower still (large text): the percentage goes under the name, so the name shows whole too. */
+@container fc (max-width: 12rem) {
+  .fc-top { flex-wrap: wrap; row-gap: 0.15rem; }
+  .fc-top b { flex: 1 1 100%; letter-spacing: 0.02em; }
+  .fc-pct { margin-left: 0; }
 }
 
 /* Side panel */
@@ -692,6 +709,14 @@ input[type="range"]:disabled::-webkit-slider-runnable-track { background: linear
 .chart-tip i { width: 0.55rem; height: 0.55rem; display: inline-block; }
 .chart-tip em { margin-left: auto; font-style: normal; font-family: "Saira Variable", sans-serif; font-variant-numeric: tabular-nums; }
 
+
+/* A war view narrow for its scale (Obsidian at 150 % or more on a small screen): the side panel goes under
+   the map and the page under the bar scrolls, as in a narrow tab below. */
+@container warview (max-width: 52rem) {
+  .war-body { overflow: auto; grid-template-columns: 1fr; grid-auto-rows: max-content; align-content: start; }
+  .map-col { grid-template-rows: max(14rem, 60vh) auto; }
+  .side { min-height: 30rem; }
+}
 
 /* A narrow tab: the side panel goes under the map. */
 @media (max-width: 900px) {

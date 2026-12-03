@@ -246,11 +246,16 @@ function WarClock({ war, serverNow, readOnly, run }: { war: War; serverNow: numb
       {readOnly || ended ? (
         <span className="speed-read" data-tip={t("speedTip")}>{war.speed}×</span>
       ) : (
-        <div className="seg speed" role="radiogroup" aria-label={t("speed")} data-tip={t("speedTip")}>
-          {SPEEDS.map((s) => (
-            <button key={s} role="radio" aria-checked={war.speed === s} className={war.speed === s ? "on" : ""} onClick={() => run({ action: "set_speed", speed: s })}>{s}×</button>
-          ))}
-        </div>
+<>
+          <div className="seg speed" role="radiogroup" aria-label={t("speed")} data-tip={t("speedTip")}>
+            {SPEEDS.map((s) => (
+              <button key={s} role="radio" aria-checked={war.speed === s} className={war.speed === s ? "on" : ""} onClick={() => run({ action: "set_speed", speed: s })}>{s}×</button>
+            ))}
+          </div>
+          {/* A narrow bar: the speeds fold into a menu (styles.css), so every one stays in reach. */}
+          <MenuButton label={t("speed")} className="btn speed-menu" icon={<span>{war.speed}×</span>}
+            items={SPEEDS.map((s) => ({ label: `${s}×`, icon: war.speed === s ? <ICheck /> : <i className="menu-pad" />, run: () => run({ action: "set_speed", speed: s }) }))} />
+        </>
       )}
     </div>
   );
@@ -286,7 +291,7 @@ function FrontCard({ front, names, selected, event, onClick }: { front: Front; n
 function EventsOverlay({ war, names, nowUnix, onSelect }: { war: War; names: Record<string, string>; nowUnix: number; onSelect: (s: Selection) => void }) {
   const evs = [...(war.defend_event?.status === "active" ? [war.defend_event] : []), ...war.attack_events.filter((e) => e.status === "active")];
   return (
-    <div className="events-overlay">
+    <div className={`events-overlay${evs.length === 0 ? " empty" : ""}`}>
       <h3 className="cap">{t("events")}</h3>
       {evs.length === 0 && <p className="muted small">{t("noEvents")}</p>}
       {evs.map((e) => <EventCard key={e.event_id} ev={e} names={names} nowUnix={nowUnix} paused={war.state !== "running"}
